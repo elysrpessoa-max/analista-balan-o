@@ -119,6 +119,11 @@ export default function App() {
             : 'Executando auditoria contábil, Análise Horizontal/Vertical e indicadores fundamentalistas...'
       );
 
+      const requestBody = JSON.stringify({ ...payload, openRouterFallback: openRouterConfig });
+      if (new TextEncoder().encode(requestBody).byteLength > 4_000_000) {
+        throw new Error('O conteúdo preparado excede o limite de envio. Para PDFs, utilize até 2,8 MB ou divida o documento; para outros formatos, reduza o conteúdo.');
+      }
+
       const response = await fetch('/api/analyze', {
         method: 'POST',
         headers: {
@@ -126,10 +131,7 @@ export default function App() {
           Accept: 'application/json',
         },
         credentials: 'same-origin',
-        body: JSON.stringify({
-          ...payload,
-          openRouterFallback: openRouterConfig,
-        }),
+        body: requestBody,
       });
 
       const rawBody = await response.text();
@@ -156,8 +158,11 @@ export default function App() {
         }
         if (response.status === 413) {
           throw new Error(
-            'O arquivo enviado é muito grande para transmissão. Reduza o tamanho para até 15 MB.'
+            'O conteúdo excede o limite de transmissão da Vercel. Para PDFs, utilize até 2,8 MB ou divida o documento.'
           );
+        }
+        if (response.status === 404) {
+          throw new Error('Rota de análise não encontrada. Verifique a publicação das funções de API na Vercel.');
         }
         throw new Error(
           `Falha no servidor (HTTP ${response.status}). Recarregue a página e tente novamente.`

@@ -180,7 +180,7 @@ export const UploadWorkspace: React.FC<UploadWorkspaceProps> = ({
                   <span aria-hidden="true">·</span>
                   <span>.docx</span>
                   <span aria-hidden="true">·</span>
-                  <span>Até 15 MB</span>
+                  <span>PDF até 2,8 MB; demais até 15 MB*</span>
                 </div>
               </div>
             )}

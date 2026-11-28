@@ -83,6 +83,9 @@ export async function parseFinancialFile(file: File): Promise<AnalyzeRequestPayl
   }
 
   const ext = getFileExtension(file.name);
+  if (ext === 'pdf' && file.size > 2_800_000) {
+    throw new Error('O PDF excede 2,8 MB. Divida o arquivo para respeitar o limite de envio da Vercel.');
+  }
   const buffer = await file.arrayBuffer();
 
   if (ext === 'pdf') {
