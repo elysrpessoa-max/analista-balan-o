@@ -1,0 +1,6 @@
+{
+  "name": "FinSight Contábil AI",
+  "description": "Plataforma executiva de análise fundamentalista de demonstrações financeiras (Balanço Patrimonial, DRE e Balancetes) com IA e simulador de sensibilidade.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
